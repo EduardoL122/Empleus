@@ -1,0 +1,789 @@
+
+/* =========================================================
+   1. IMPORTACIONES Y VARIABLES GLOBALES
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #14251f;
+    --muted: #6c7a74;
+    --green: #174c3b;
+    --lime: #c8f169;
+    --paper: #f6f8f5;
+    --line: #e5ebe6;
+}
+
+/* =========================================================
+   2. CONFIGURACIÓN GENERAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+/* =========================================================
+   3. BARRA DE NAVEGACIÓN
+========================================================= */
+
+.topbar {
+    height: 76px;
+    padding: 0 max(calc((100vw - 1160px) / 2), 24px);
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font: 800 22px Manrope, sans-serif;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-icon,
+.mini-logo {
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: white;
+    border-radius: 12px;
+    width: 34px;
+    height: 34px;
+    font-weight: 800;
+}
+
+.ai {
+    font-size: 11px;
+    color: #577564;
+    background: #eaf3e9;
+    padding: 4px 6px;
+    border-radius: 6px;
+    margin-left: -4px;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 26px;
+}
+
+.topbar nav a,
+.text-link {
+    color: #4c6258;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.demo-pill {
+    margin-left: auto;
+    background: #f0f5ed;
+    color: #54715f;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    font-weight: 700;
+}
+
+/* =========================================================
+   4. CONTENEDOR PRINCIPAL
+========================================================= */
+
+.container {
+    max-width: 1160px;
+    margin: 34px auto 80px;
+    padding: 0 22px;
+}
+
+/* =========================================================
+   5. SECCIÓN HERO
+========================================================= */
+
+.hero {
+    background: var(--green);
+    color: white;
+    border-radius: 24px;
+    padding: 58px 62px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    min-height: 365px;
+    overflow: hidden;
+    position: relative;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    color: #72917f;
+    margin: 0 0 13px;
+}
+
+.hero .eyebrow {
+    color: #b8dba8;
+}
+
+.hero h1 {
+    font: 800 clamp(34px, 4vw, 54px)/1.08 Manrope, sans-serif;
+    letter-spacing: -.04em;
+    margin: 0;
+}
+
+.hero h1 span {
+    color: var(--lime);
+}
+
+.hero-copy {
+    max-width: 420px;
+    color: #d1e0d6;
+    line-height: 1.7;
+    margin: 20px 0 25px;
+}
+
+/* =========================================================
+   6. BOTONES
+========================================================= */
+
+.button {
+    border: 0;
+    background: var(--lime);
+    color: #203a2c;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.button.light {
+    background: #fff;
+    color: var(--green);
+}
+
+.button.small {
+    padding: 10px 13px;
+    font-size: 12px;
+}
+
+/* =========================================================
+   7. ILUSTRACIÓN DEL HERO
+========================================================= */
+
+.hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 240px;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid #5a816e;
+    border-radius: 50%;
+    width: 330px;
+    height: 330px;
+}
+
+.orbit-two {
+    width: 240px;
+    height: 240px;
+    border-color: #72957e;
+}
+
+.hero-card {
+    z-index: 1;
+    background: #fff;
+    color: var(--ink);
+    width: 270px;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 22px 55px #102f2350;
+    transform: rotate(3deg);
+}
+
+.hero-card strong {
+    display: block;
+    margin-top: 14px;
+}
+
+.hero-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.match-line {
+    background: #edf4e9;
+    border-radius: 7px;
+    padding: 10px;
+    font-size: 11px;
+    color: #47704f;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.match-line span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8ecb58;
+}
+
+.float-tag {
+    position: absolute;
+    bottom: 18px;
+    right: 4px;
+    background: #d5f5a0;
+    color: #31523a;
+    padding: 11px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 2;
+}
+
+/* =========================================================
+   8. ESTADÍSTICAS
+========================================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 22px 0 60px;
+}
+
+.stats article,
+.offer-card,
+.panel,
+.candidate-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 23px;
+}
+
+.stats span,
+.stats small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stats strong {
+    display: block;
+    font: 800 30px Manrope;
+    margin: 9px 0;
+}
+
+.stats small {
+    font-size: 11px;
+}
+
+/* =========================================================
+   9. ENCABEZADOS DE SECCIÓN
+========================================================= */
+
+.section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin: 0 0 24px;
+}
+
+.section-head h1,
+.section-head h2,
+.create-panel h2,
+.panel h2 {
+    font: 800 28px Manrope;
+    letter-spacing: -.03em;
+    margin: 0 0 8px;
+}
+
+.section-head p:not(.eyebrow),
+.create-panel p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.text-link {
+    color: var(--green);
+    border-bottom: 1px solid #9ab6a5;
+    padding-bottom: 6px;
+}
+
+/* =========================================================
+   10. TARJETAS DE OFERTAS LABORALES
+========================================================= */
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.offer-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+}
+
+.company-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #eaf3e9;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.offer-meta {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    gap: 7px;
+}
+
+.offer-card h3 {
+    font: 700 19px Manrope;
+    margin: 10px 0 4px;
+}
+
+.company {
+    font-size: 12px;
+    color: #537260;
+    margin: 0;
+}
+
+.description {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 14px 0;
+}
+
+.tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 10px 0 18px;
+}
+
+.tags span {
+    background: #f0f4ef;
+    color: #53695b;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.card-link {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: auto;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* =========================================================
+   11. FORMULARIO PARA CREAR OFERTAS
+========================================================= */
+
+.create-panel {
+    margin-top: 54px;
+    background: #edf3eb;
+    border-radius: 20px;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 36px;
+}
+
+.note {
+    font-size: 12px;
+    color: #617568;
+    margin-top: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.form-grid label,
+.candidate-form label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #4b6255;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.candidate-form input {
+    border: 1px solid #dbe4dc;
+    border-radius: 9px;
+    background: white;
+    padding: 12px;
+    font: 13px 'DM Sans';
+    width: 100%;
+    color: var(--ink);
+}
+
+.form-grid textarea {
+    resize: vertical;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   12. MENSAJES Y NOTIFICACIONES
+========================================================= */
+
+.messages {
+    margin-bottom: 18px;
+}
+
+.flash {
+    padding: 12px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.flash.success {
+    background: #e6f4df;
+    color: #315c2f;
+}
+
+.flash.error {
+    background: #fff0e9;
+    color: #8a422b;
+}
+
+/* =========================================================
+   13. DETALLE DE OFERTA
+========================================================= */
+
+.detail-hero {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 35px;
+    margin: 18px 0 22px;
+}
+
+.detail-hero h1 {
+    font: 800 36px Manrope;
+    margin: 0;
+}
+
+.detail-hero > p:last-child {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 750px;
+}
+
+.back {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.detail-columns {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    gap: 20px;
+}
+
+.muted {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* =========================================================
+   14. COINCIDENCIA DE CANDIDATOS
+========================================================= */
+
+.match-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding: 16px 0 8px;
+}
+
+.match-row p,
+.match-row small {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 5px 0;
+}
+
+.score {
+    font: 800 22px Manrope;
+    color: #3d8154;
+}
+
+/* =========================================================
+   15. FORMULARIO DE POSTULACIÓN
+========================================================= */
+
+.apply-form {
+    padding-bottom: 13px;
+}
+
+/* =========================================================
+   16. ACTIVIDAD Y REGISTROS
+========================================================= */
+
+.activity {
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+}
+
+.activity span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================================
+   17. PERFIL Y LISTADO DE CANDIDATOS
+========================================================= */
+
+.candidate-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 20px;
+}
+
+.candidate-list {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+}
+
+.candidate-card {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e1efdc;
+    display: grid;
+    place-items: center;
+    color: var(--green);
+    font-weight: 800;
+}
+
+.candidate-card h3 {
+    margin: 0;
+    font: 700 16px Manrope;
+}
+
+.candidate-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 5px 0;
+}
+
+/* =========================================================
+   18. FORMULARIO DE CANDIDATOS
+========================================================= */
+
+.candidate-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-self: start;
+}
+
+.candidate-form h2 {
+    margin-bottom: 5px;
+}
+
+/* =========================================================
+   19. PIE DE PÁGINA
+========================================================= */
+
+footer {
+    text-align: center;
+    color: #829087;
+    font-size: 11px;
+    padding: 28px;
+    border-top: 1px solid var(--line);
+}
+
+/* =========================================================
+   20. DISEÑO RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 35px 28px;
+    }
+
+    .hero-art {
+        min-height: 240px;
+    }
+
+    .offer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .create-panel,
+    .detail-columns,
+    .candidate-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 0 18px;
+        gap: 20px;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stats article {
+        padding: 16px;
+    }
+
+    .stats strong {
+        font-size: 24px;
+    }
+}
+
+/* =========================================================
+   21. DISEÑO RESPONSIVE - MÓVILES
+========================================================= */
+
+@media (max-width: 560px) {
+
+    .offer-grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar nav {
+        gap: 12px;
+    }
+
+    .demo-pill {
+        display: none;
+    }
+
+    .section-head {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    .create-panel {
+        padding: 24px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+
+/* Agentes Empleus AI */
+.agent-good,
+.agent-gap {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+}
+.agent-good { color: #34734a; }
+.agent-gap { color: #9a6331; }
+
+/* =========================================================
+   LOGIN, REGISTRO Y ROLES
+========================================================= */
+
+.session { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.session form { margin: 0; }
+.user-chip { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-size: 13px; line-height: 1.1; }
+.role-badge { display: inline-block; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #eaf3e9; color: #3d6a52; }
+.role-admin { background: #14251f; color: var(--lime); }
+.role-empleador { background: #e3efe7; color: var(--green); }
+.role-candidato { background: #f1f6df; color: #566b17; }
+
+.auth-wrap { display: grid; grid-template-columns: minmax(300px, 440px) minmax(260px, 340px); gap: 24px; justify-content: center; align-items: start; padding: 40px 0; }
+.auth-wrap:has(.auth-card:only-child) { grid-template-columns: minmax(300px, 440px); }
+.auth-card select { width: 100%; border: 1px solid #dbe4dc; border-radius: 9px; background: #fff; padding: 12px; font: 13px 'DM Sans'; color: var(--ink); }
+.center { text-align: center; margin: 4px 0 0; }
+
+.table-panel { margin-bottom: 24px; }
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th { text-align: left; font-size: 12px; color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.data-table td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.row-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.inline-form { display: inline-flex; gap: 6px; align-items: center; margin: 0; }
+.inline-form select { border: 1px solid #dbe4dc; border-radius: 9px; padding: 8px; font: 13px 'DM Sans'; background: #fff; }
+.button.danger { background: #fdecec; color: #a12a2a; border-color: #f3c9c9; }
+.button:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 800px) {
+    .auth-wrap { grid-template-columns: 1fr; }
+    .user-chip { display: none; }
+}

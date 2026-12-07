@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section-head"><div><p class="eyebrow">ROL · CANDIDATO</p><h1>Mi perfil</h1><p>Mantén tus habilidades al día y revisa tus postulaciones.</p></div>
+{% if candidate %}<a class="button" href="{{ url_for('candidate_analysis', candidate_id=candidate.id) }}">Analizar mi perfil con IA →</a>{% endif %}</section>
+<section class="candidate-layout">
+    <div class="panel">
+        <p class="eyebrow">MIS POSTULACIONES</p><h2>Postulaciones enviadas</h2>
+        {% for a in my_apps %}
+        <div class="match-row"><div><strong>{{ a.title }}</strong><p>{{ a.company }} · {{ a.created_at }}</p></div><a class="button small" href="{{ url_for('offer_detail', offer_id=a.id) }}">Ver oferta</a></div>
+        {% else %}<p class="muted">Aún no te has postulado. Explora las <a class="text-link" href="{{ url_for('dashboard') }}">ofertas disponibles</a>.</p>{% endfor %}
+    </div>
+    <form class="panel candidate-form" method="post" action="{{ url_for('update_my_skills') }}">
+        <p class="eyebrow">MI PERFIL</p><h2>{{ current_user.name }}</h2>
+        <p class="muted">{{ current_user.email }}</p>
+        <label>Habilidades (separadas por coma)<input name="skills" required value="{{ candidate.skills if candidate else '' }}"></label>
+        <button class="button" type="submit">Guardar habilidades →</button>
+    </form>
+</section>
+{% endblock %}

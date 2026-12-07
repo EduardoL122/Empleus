@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section-head">
+    <div><p class="eyebrow">COMUNIDAD</p><h1>Candidatos</h1><p>Perfiles de demostración que pueden analizarse con Empleus AI.</p></div>
+</section>
+<section class="candidate-layout">
+    <div class="candidate-list">
+        {% for candidate in candidates %}
+        <article class="candidate-card">
+            <div class="avatar">{{ candidate.name[0] }}</div>
+            <div>
+                <h3>{{ candidate.name }}</h3>
+                <p>{{ candidate.email }}</p>
+                <div class="tags">{% for skill in candidate.skills.split(',') %}<span>{{ skill.strip() }}</span>{% endfor %}</div>
+                <a class="button small" href="{{ url_for('candidate_analysis', candidate_id=candidate.id) }}">Analizar perfil con IA →</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% if current_user.role == 'admin' %}<form class="panel candidate-form" method="post" action="{{ url_for('create_candidate') }}">
+        <p class="eyebrow">NUEVO PERFIL</p><h2>Registrar candidato</h2>
+        <label>Nombre completo<input name="name" required placeholder="Nombre y apellido"></label>
+        <label>Correo electrónico<input name="email" type="email" required placeholder="correo@ejemplo.com"></label>
+        <label>Habilidades<input name="skills" required placeholder="Python, SQL, comunicación"></label>
+        <button class="button" type="submit">Guardar perfil →</button>
+    </form>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section-head"><div><p class="eyebrow">ROL · ADMINISTRADOR</p><h1>Panel de administración</h1><p>Gestiona usuarios, roles y ofertas de toda la plataforma.</p></div></section>
+<section class="stats">
+    <article><span>Administradores</span><strong>{{ counts.get('admin', 0) }}</strong><small>Control total</small></article>
+    <article><span>Empleadores</span><strong>{{ counts.get('empleador', 0) }}</strong><small>Publican ofertas</small></article>
+    <article><span>Candidatos</span><strong>{{ counts.get('candidato', 0) }}</strong><small>Se postulan a ofertas</small></article>
+</section>
+<section class="panel table-panel">
+    <p class="eyebrow">USUARIOS</p><h2>Usuarios y roles</h2>
+    <div class="table-scroll"><table class="data-table">
+        <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Acciones</th></tr></thead>
+        <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.name }}{% if u.id == current_user.id %} <small class="muted">(tú)</small>{% endif %}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="role-badge role-{{ u.role }}">{{ ROLES[u.role] }}</span></td>
+            <td class="row-actions">
+                {% if u.id != current_user.id %}
+                <form method="post" action="{{ url_for('admin_change_role', user_id=u.id) }}" class="inline-form">
+                    <select name="role">{% for key, label in ROLES.items() %}<option value="{{ key }}" {{ 'selected' if key == u.role }}>{{ label }}</option>{% endfor %}</select>
+                    <button class="button small" type="submit">Cambiar</button>
+                </form>
+                <form method="post" action="{{ url_for('admin_delete_user', user_id=u.id) }}" class="inline-form" onsubmit="return confirm('¿Eliminar a {{ u.name }}?')">
+                    <button class="button small danger" type="submit">Eliminar</button>
+                </form>
+                {% else %}<span class="muted">—</span>{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+</section>
+<section class="panel table-panel">
+    <p class="eyebrow">OFERTAS</p><h2>Todas las ofertas</h2>
+    {% for o in offers %}
+    <div class="match-row">
+        <div><strong>{{ o.title }}</strong><p>{{ o.company }} · publicada por {{ o.owner_name or 'sin dueño' }}</p></div>
+        <div class="row-actions">
+            <a class="button small" href="{{ url_for('offer_detail', offer_id=o.id) }}">Ver</a>
+            <form method="post" action="{{ url_for('delete_offer', offer_id=o.id) }}" class="inline-form" onsubmit="return confirm('¿Eliminar esta oferta y sus postulaciones?')"><button class="button small danger" type="submit">Eliminar</button></form>
+        </div>
+    </div>
+    {% else %}<p class="muted">No hay ofertas.</p>{% endfor %}
+</section>
+{% endblock %}

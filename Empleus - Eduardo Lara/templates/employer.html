@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section-head"><div><p class="eyebrow">ROL · EMPLEADOR</p><h1>Mi panel de empleador</h1><p>Tus ofertas publicadas y los candidatos que se han postulado.</p></div><a href="{{ url_for('dashboard') }}#nueva-oferta" class="text-link">+ Publicar oferta</a></section>
+<section class="detail-columns">
+    <div class="panel">
+        <p class="eyebrow">MIS OFERTAS</p><h2>Ofertas publicadas</h2>
+        {% for o in offers %}
+        <div class="match-row">
+            <div><strong>{{ o.title }}</strong><p>{{ o.company }} · {{ o.modality }} · {{ o.location }}</p><small>{{ o.applicants }} postulación(es)</small></div>
+            <div class="row-actions">
+                <a class="button small" href="{{ url_for('offer_detail', offer_id=o.id) }}">Ranking</a>
+                <form method="post" action="{{ url_for('delete_offer', offer_id=o.id) }}" class="inline-form" onsubmit="return confirm('¿Eliminar esta oferta y sus postulaciones?')"><button class="button small danger" type="submit">Eliminar</button></form>
+            </div>
+        </div>
+        {% else %}<p class="muted">Aún no has publicado ofertas.</p>{% endfor %}
+    </div>
+    <aside class="panel">
+        <p class="eyebrow">POSTULANTES</p><h2>Últimas postulaciones</h2>
+        {% for a in applicants %}
+        <div class="activity"><strong>{{ a.name }}</strong><span>{{ a.title }} · {{ a.email }}</span></div>
+        {% else %}<p class="muted">Todavía nadie se ha postulado a tus ofertas.</p>{% endfor %}
+    </aside>
+</section>
+{% endblock %}

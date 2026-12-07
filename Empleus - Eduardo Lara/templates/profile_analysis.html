@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="back" href="{{ url_for('candidates_page') }}">← Volver a candidatos</a>
+<section class="detail-hero">
+    <p class="eyebrow">AGENTE 01 · ANALIZADOR DE PERFILES</p>
+    <h1>{{ analysis.candidate.name }}</h1>
+    <p>{{ analysis.summary }} El análisis utiliza las habilidades declaradas en el perfil y las compara con las vacantes disponibles.</p>
+    <div class="tags">{% for skill in analysis.skills %}<span>{{ skill }}</span>{% else %}<span>Sin habilidades detectadas</span>{% endfor %}</div>
+</section>
+<section class="detail-columns">
+    <div class="panel">
+        <p class="eyebrow">FORTALEZAS IDENTIFICADAS</p><h2>Habilidades del perfil</h2>
+        {% if analysis.strengths %}
+            <p class="muted">Estas son las habilidades detectadas a partir de la información registrada por el candidato:</p>
+            <div class="tags">{% for skill in analysis.strengths %}<span>{{ skill }}</span>{% endfor %}</div>
+        {% else %}<p class="muted">Agrega habilidades al perfil para obtener un análisis.</p>{% endif %}
+        <p class="eyebrow" style="margin-top:28px">OPORTUNIDADES RECOMENDADAS</p><h2>Vacantes compatibles</h2>
+        {% for item in analysis.best_offers %}
+        <div class="match-row">
+            <div><strong>{{ item.offer.title }}</strong><p>{{ item.offer.company }}</p>
+                {% if item.shared %}<small class="agent-good">Coincide: {{ item.shared|join(', ') }}</small>{% endif %}
+                {% if item.missing %}<small class="agent-gap">Habilidades por desarrollar: {{ item.missing|join(', ') }}</small>{% endif %}
+            </div>
+            <div class="score">{{ item.score }}%</div>
+        </div>
+        {% else %}<p class="muted">Todavía no hay vacantes para comparar.</p>{% endfor %}
+    </div>
+    <aside class="panel">
+        <p class="eyebrow">PLAN DE MEJORA</p><h2>Habilidades sugeridas</h2>
+        <p class="muted">El agente identifica conocimientos solicitados en vacantes que aún no aparecen en este perfil.</p>
+        {% if analysis.recommended_skills %}
+            <div class="tags">{% for skill in analysis.recommended_skills %}<span>{{ skill }}</span>{% endfor %}</div>
+        {% else %}<p class="muted">El perfil ya coincide con las habilidades detectadas en las vacantes disponibles.</p>{% endif %}
+        <p class="muted">Estas sugerencias son orientativas y no sustituyen una evaluación profesional.</p>
+    </aside>
+</section>
+{% endblock %}

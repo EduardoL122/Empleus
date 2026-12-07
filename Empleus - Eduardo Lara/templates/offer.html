@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="back" href="{{ url_for('dashboard') }}">← Volver al panel</a>
+<section class="detail-hero">
+    <p class="eyebrow">{{ offer.company }} · {{ offer.location }}</p>
+    <h1>{{ offer.title }}</h1>
+    <div class="tags">{% for skill in offer.skills.split(',') %}<span>{{ skill.strip() }}</span>{% endfor %}</div>
+    <p>{{ offer.description }}</p>
+</section>
+<section class="detail-columns">
+    <div class="panel">
+        <p class="eyebrow">AGENTE 02 · EMPLEUS MATCH</p>
+        <h2>{{ 'Ranking de compatibilidad' if can_manage else 'Tu compatibilidad con esta oferta' }}</h2>
+        <p class="muted">El agente compara las habilidades del perfil con los requisitos de la vacante y explica coincidencias y brechas. Es apoyo a la decisión, no una decisión automática de contratación.</p>
+        {% for match in matches %}
+        <div class="match-row">
+            <div>
+                <strong>{{ match.candidate.name }}</strong>
+                <p>{{ match.level }} · {{ match.candidate.skills }}</p>
+                <small>{{ match.explanation }}</small>
+                {% if match.shared %}<small class="agent-good">Coincide: {{ match.shared|join(', ') }}</small>{% endif %}
+                {% if match.missing %}<small class="agent-gap">Por fortalecer: {{ match.missing|join(', ') }}</small>{% endif %}
+            </div>
+            <div class="score">{{ match.score }}%</div>
+        </div>
+        {% if current_user.role == 'candidato' %}
+        <form method="post" action="{{ url_for('apply', offer_id=offer.id) }}" class="apply-form">
+            <button class="button small" type="submit" {{ 'disabled' if already_applied }}>{{ 'Ya te postulaste' if already_applied else 'Postularme' }}</button>
+        </form>
+        {% endif %}
+        {% else %}
+        <p class="muted">{{ 'No hay candidatos registrados.' if can_manage else 'Solo el dueño de la oferta y los administradores ven el ranking de candidatos.' }}</p>
+        {% endfor %}
+    </div>
+    {% if can_manage %}<aside class="panel">
+        <p class="eyebrow">POSTULACIONES</p>
+        <h2>Actividad reciente</h2>
+        {% for application in applications %}
+        <div class="activity"><strong>{{ application.name }}</strong><span>{{ application.email }}</span></div>
+        {% else %}
+        <p class="muted">Aún no hay postulaciones. Registra una desde los perfiles sugeridos.</p>
+        {% endfor %}
+    </aside>{% endif %}
+</section>
+{% endblock %}
